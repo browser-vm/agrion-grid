@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrion Grid | Reliable Renewable Power & Thermal Energy</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chart.js for Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        agrion: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#064e3b', // Deep forest green
+                        },
+                        slate: {
+                            850: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .flow-bar {
+            transition: width 1s ease-in-out, height 1s ease-in-out;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .energy-stream {
+            background-image: linear-gradient(45deg, rgba(255,255,255,0.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.15) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            animation: move-stripes 1s linear infinite;
+        }
+        @keyframes move-stripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 20px; }
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-700 bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center">
+                    <div class="h-10 w-10 bg-agrion-700 rounded-lg flex items-center justify-center text-white text-xl mr-3">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <span class="font-bold text-2xl text-slate-900 tracking-tight">Agrion<span class="text-agrion-600">Grid</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#solutions" class="text-slate-600 hover:text-agrion-700 font-medium transition">Solutions</a>
+                    <a href="#segments" class="text-slate-600 hover:text-agrion-700 font-medium transition">Who We Serve</a>
+                    <a href="#calculator" class="text-slate-600 hover:text-agrion-700 font-medium transition">Efficiency Calculator</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-agrion-700 text-white rounded-lg hover:bg-agrion-800 transition font-medium shadow-md">Get in Touch</a>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-slate-600 hover:text-agrion-700">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-slate-900 overflow-hidden">
+        <!-- Background Overlay -->
+        <div class="absolute inset-0 z-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center"></div>
+        <div class="absolute inset-0 z-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-900/60"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center lg:text-left">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in">
+                    <h1 class="text-4xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                        Decarbonize Without <br>
+                        <span class="text-agrion-500">Sacrificing Reliability</span>
+                    </h1>
+                    <p class="text-lg text-slate-300 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Reliable renewable power and thermal energy for organizations that demand budget stability and verified environmental impact.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#calculator" class="px-8 py-4 bg-agrion-600 text-white rounded-lg hover:bg-agrion-700 transition font-bold shadow-lg flex items-center justify-center">
+                            <i class="fa-solid fa-calculator mr-2"></i> Calculate Savings
+                        </a>
+                        <a href="#segments" class="px-8 py-4 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-lg hover:bg-white/20 transition font-semibold flex items-center justify-center">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden lg:block relative">
+                   <!-- Abstract Visual representing CHP -->
+                   <div class="relative w-full h-80 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 p-6 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-agrion-500/20 text-agrion-400 mb-4 animate-pulse">
+                                <i class="fa-solid fa-bolt text-5xl"></i>
+                            </div>
+                            <div class="text-3xl font-bold text-white mb-2">85% Efficiency</div>
+                            <p class="text-slate-400">Combined Heat & Power Performance</p>
+                        </div>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Segments Section -->
+    <section id="segments" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-agrion-700 font-semibold tracking-wide uppercase mb-2">Who We Serve</h2>
+                <h3 class="text-3xl font-bold text-slate-900">Tailored Energy Solutions</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Municipalities -->
+                <div class="group bg-slate-50 border border-slate-100 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 hover:border-agrion-200">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4">Municipalities & Public Institutions</h4>
+                    <p class="text-slate-600 mb-6">Cities, universities, and government facilities facing pressure to achieve carbon neutrality within tight budgets.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-agrion-600 mt-1 mr-3"></i>
+                            <span class="text-slate-700">Long-term price stability with fixed rates</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-agrion-600 mt-1 mr-3"></i>
+                            <span class="text-slate-700">Verified sustainability reporting</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-agrion-600 mt-1 mr-3"></i>
+                            <span class="text-slate-700">Enhanced grid resilience</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Industrial -->
+                <div class="group bg-slate-50 border border-slate-100 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 hover:border-agrion-200">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-industry"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-4">Industrial & Commercial Facilities</h4>
+                    <p class="text-slate-600 mb-6">Manufacturing plants and data centers requiring uninterrupted power and process heat.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-agrion-600 mt-1 mr-3"></i>
+                            <span class="text-slate-700">Baseload capacity with minimal downtime</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-agrion-600 mt-1 mr-3"></i>
+                            <span class="text-slate-700">Competitive pricing vs. standard grid</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-agrion-600 mt-1 mr-3"></i>
+                            <span class="text-slate-700">Process steam & heat integration</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator & Visualization Section -->
+    <section id="calculator" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Background elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-agrion-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <span class="bg-agrion-900 text-agrion-300 py-1 px-3 rounded-full text-xs font-bold tracking-wider uppercase">Interactive Tool</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-3 mb-4">Compare Your Efficiency</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">See how Agrion's Combined Heat and Power (CHP) system compares to conventional energy sourcing in terms of efficiency, cost, and carbon footprint.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-10">
+                <!-- Input Panel -->
+                <div class="lg:col-span-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center">
+                        <i class="fa-solid fa-sliders mr-3 text-agrion-400"></i> Facility Inputs
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Annual Electricity Usage (kWh)</label>
+                            <div class="relative">
+                                <input type="number" id="elecInput" value="5000000" class="w-full bg-slate-800 border border-slate-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-agrion-500 transition" placeholder="e.g. 1,000,000">
+                                <span class="absolute right-4 top-3 text-slate-500 text-sm">kWh</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Annual Heating/Thermal Usage (MMBtu)</label>
+                            <div class="relative">
+                                <input type="number" id="heatInput" value="25000" class="w-full bg-slate-800 border border-slate-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:ring-2 focus:ring-agrion-500 transition" placeholder="e.g. 5,000">
+                                <span class="absolute right-4 top-3 text-slate-500 text-sm">MMBtu</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-2">Includes natural gas for boilers, process heat, etc.</p>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10">
+                            <button onclick="calculate()" class="w-full bg-agrion-600 hover:bg-agrion-700 text-white font-bold py-3 rounded-lg transition shadow-lg flex justify-center items-center">
+                                <i class="fa-solid fa-rotate mr-2"></i> Update Analysis
+                            </button>
+                        </div>
+                        
+                        <div class="mt-6 bg-blue-900/30 rounded-lg p-4 border border-blue-500/20">
+                            <h4 class="text-sm font-semibold text-blue-300 mb-2"><i class="fa-solid fa-circle-info mr-1"></i> Did you know?</h4>
+                            <p class="text-xs text-slate-400">Typical grid electricity is only 35-40% efficient. Most energy is lost as waste heat at the power plant.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualization Panel -->
+                <div class="lg:col-span-8 space-y-8">
+                    
+                    <!-- Flow Diagram -->
+                    <div class="bg-white rounded-2xl p-6 md:p-8 text-slate-800 shadow-xl">
+                        <h3 class="text-xl font-bold mb-6 text-slate-900">Energy Flow Comparison</h3>
+                        
+                        <!-- Conventional Model -->
+                        <div class="mb-10">
+                            <div class="flex justify-between text-sm font-semibold text-slate-500 mb-2">
+                                <span>Conventional Model (Grid + Boiler)</span>
+                                <span class="text-red-500">~55% Total Energy Loss</span>
+                            </div>
+                            <div class="relative h-24 w-full bg-slate-100 rounded-lg overflow-hidden flex">
+                                <!-- Fuel Input -->
+                                <div class="w-1/6 flex flex-col justify-center items-center border-r border-slate-200 bg-slate-200">
+                                    <span class="text-xs font-bold text-slate-600">FUEL INPUT</span>
+                                    <span class="text-xs text-slate-500">100%</span>
+                                </div>
+                                <!-- Process -->
+                                <div class="w-5/6 flex flex-col">
+                                    <!-- Losses -->
+                                    <div class="h-[55%] bg-red-100 flex items-center justify-center relative border-b border-white">
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                            <span class="text-xs font-bold text-red-800 flex items-center"><i class="fa-solid fa-fire mr-1"></i> Wasted Heat (Losses)</span>
+                                        </div>
+                                    </div>
+                                    <!-- Useful -->
+                                    <div class="h-[45%] bg-blue-100 flex items-center justify-center">
+                                        <span class="text-xs font-bold text-blue-800 flex items-center"><i class="fa-solid fa-lightbulb mr-1"></i> Useful Energy (Elec + Heat)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Agrion Model -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold text-slate-500 mb-2">
+                                <span class="flex items-center"><i class="fa-solid fa-leaf text-agrion-500 mr-2"></i> Agrion Grid CHP</span>
+                                <span class="text-agrion-600">85% Total Efficiency</span>
+                            </div>
+                            <div class="relative h-24 w-full bg-slate-100 rounded-lg overflow-hidden flex shadow-inner">
+                                <!-- Fuel Input -->
+                                <div class="w-1/6 flex flex-col justify-center items-center border-r border-slate-200 bg-agrion-50">
+                                    <span class="text-xs font-bold text-slate-600">FUEL INPUT</span>
+                                    <span class="text-xs text-slate-500">100%</span>
+                                </div>
+                                <!-- Process -->
+                                <div class="w-5/6 flex flex-col">
+                                    <!-- Losses -->
+                                    <div class="h-[15%] bg-red-100 flex items-center justify-center relative border-b border-white">
+                                        <span class="text-[10px] font-bold text-red-800">Losses</span>
+                                    </div>
+                                    <!-- Useful -->
+                                    <div class="h-[85%] bg-agrion-100 energy-stream flex items-center justify-center relative">
+                                        <div class="absolute inset-0 flex items-center justify-center space-x-8">
+                                            <span class="text-sm font-bold text-agrion-900 flex items-center bg-white/50 px-3 py-1 rounded-full"><i class="fa-solid fa-bolt mr-2 text-yellow-600"></i> Electricity</span>
+                                            <span class="text-sm font-bold text-agrion-900 flex items-center bg-white/50 px-3 py-1 rounded-full"><i class="fa-solid fa-fire-flame-curved mr-2 text-orange-600"></i> Captured Heat</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Cards -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-6 text-white shadow-lg">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <p class="text-emerald-100 text-sm font-medium">Estimated Annual Savings</p>
+                                    <h4 id="costSavings" class="text-3xl font-bold mt-1">$124,500</h4>
+                                </div>
+                                <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                                    <i class="fa-solid fa-sack-dollar text-xl"></i>
+                                </div>
+                            </div>
+                            <p class="text-sm text-emerald-100 opacity-90">Based on improved efficiency and reduced transmission fees.</p>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl p-6 text-white shadow-lg">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <p class="text-blue-100 text-sm font-medium">CO2 Emissions Reduced</p>
+                                    <h4 id="co2Savings" class="text-3xl font-bold mt-1">1,850 Tons</h4>
+                                </div>
+                                <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                                    <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
+                                </div>
+                            </div>
+                            <p class="text-sm text-blue-100 opacity-90">Equivalent to removing <span id="carsEquivalent" class="font-bold">400</span> cars from the road.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why CHP Detail -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-10 lg:mb-0">
+                    <img src="https://images.unsplash.com/photo-1565514020176-db936c53e85e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Industrial piping" class="rounded-2xl shadow-2xl">
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">Why Combined Heat & Power?</h2>
+                    <p class="text-lg text-slate-600 mb-6">
+                        In a conventional power plant, nearly two-thirds of the energy content of the fuel is rejected to the atmosphere as waste heat. 
+                    </p>
+                    <p class="text-lg text-slate-600 mb-8">
+                        Agrion Grid systems are located on-site at your facility. This allows us to capture that thermal energy and use it for your heating, cooling, or industrial processes.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-slate-50 rounded-lg border-l-4 border-agrion-500">
+                            <div class="flex-shrink-0 mr-4">
+                                <span class="text-2xl font-bold text-agrion-700">30-40%</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Conventional Efficiency</h4>
+                                <p class="text-sm text-slate-600">Grid electricity generation only.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-agrion-50 rounded-lg border-l-4 border-agrion-500">
+                            <div class="flex-shrink-0 mr-4">
+                                <span class="text-2xl font-bold text-agrion-700">70-85%</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Agrion Efficiency</h4>
+                                <p class="text-sm text-slate-600">Electricity + Thermal Energy capture.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="h-8 w-8 bg-agrion-700 rounded-md flex items-center justify-center text-white mr-2">
+                            <i class="fa-solid fa-leaf text-sm"></i>
+                        </div>
+                        <span class="font-bold text-xl text-white">Agrion<span class="text-agrion-500">Grid</span></span>
+                    </div>
+                    <p class="text-sm max-w-xs">
+                        Empowering municipalities and industries with reliable, renewable, and budget-friendly energy solutions.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Solutions</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-agrion-500 transition">Combined Heat & Power</a></li>
+                        <li><a href="#" class="hover:text-agrion-500 transition">Microgrid Resilience</a></li>
+                        <li><a href="#" class="hover:text-agrion-500 transition">Biomass Energy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-agrion-500 transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-agrion-500 transition">Sustainability Report</a></li>
+                        <li><a href="#contact" class="hover:text-agrion-500 transition">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-sm flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2023 Agrion Grid. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        // Constants for estimation (generalized averages)
+        const COST_GRID_ELEC = 0.14; // $/kWh
+        const COST_GAS_HEAT = 9.00; // $/MMBtu
+        const CO2_GRID_FACTOR = 0.85; // lbs CO2 per kWh
+        const CO2_GAS_FACTOR = 117; // lbs CO2 per MMBtu
+        
+        // Agrion assumptions
+        // Assume 15% cost savings on total blended bill due to efficiency
+        const AGRION_SAVINGS_PERCENT = 0.15; 
+        
+        // Assume 75% carbon reduction (Biomass/CHP offsets vs fossil grid/gas)
+        const AGRION_CO2_REDUCTION_PERCENT = 0.75;
+
+        // Form elements
+        const elecInput = document.getElementById('elecInput');
+        const heatInput = document.getElementById('heatInput');
+        const costSavingsDisplay = document.getElementById('costSavings');
+        const co2SavingsDisplay = document.getElementById('co2Savings');
+        const carsEquivalentDisplay = document.getElementById('carsEquivalent');
+
+        function formatCurrency(num) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(num);
+        }
+
+        function formatNumber(num) {
+            return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(num);
+        }
+
+        function calculate() {
+            // Get inputs
+            const annualKwh = parseFloat(elecInput.value) || 0;
+            const annualMmbtu = parseFloat(heatInput.value) || 0;
+
+            // 1. Calculate Baseline Costs
+            const costElec = annualKwh * COST_GRID_ELEC;
+            const costHeat = annualMmbtu * COST_GAS_HEAT;
+            const totalBaselineCost = costElec + costHeat;
+
+            // 2. Calculate Baseline Emissions (lbs)
+            const emissionsElec = annualKwh * CO2_GRID_FACTOR;
+            const emissionsHeat = annualMmbtu * CO2_GAS_FACTOR;
+            const totalBaselineEmissions = emissionsElec + emissionsHeat;
+
+            // 3. Calculate Savings
+            const estimatedSavings = totalBaselineCost * AGRION_SAVINGS_PERCENT;
+            
+            // 4. Calculate Emission Reduction (Tons)
+            const emissionReductionLbs = totalBaselineEmissions * AGRION_CO2_REDUCTION_PERCENT;
+            const emissionReductionTons = emissionReductionLbs / 2000;
+
+            // 5. Car equivalent (approx 4.6 metric tons per year per car, ~5 US tons)
+            const carsRemoved = emissionReductionTons / 5;
+
+            // Update DOM with animation
+            animateValue(costSavingsDisplay, estimatedSavings, '$');
+            animateValue(co2SavingsDisplay, emissionReductionTons, '', ' Tons');
+            animateValue(carsEquivalentDisplay, carsRemoved, '', '');
+        }
+
+        function animateValue(obj, end, prefix = '', suffix = '') {
+            let startTimestamp = null;
+            const duration = 1000;
+            const start = parseFloat(obj.innerHTML.replace(/[^0-9.-]+/g,"")) || 0;
+
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                
+                // Formatting
+                if(prefix === '$') {
+                    obj.innerHTML = formatCurrency(value);
+                } else {
+                    obj.innerHTML = formatNumber(value) + suffix;
+                }
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Run once on load
+        window.addEventListener('DOMContentLoaded', calculate);
+    </script>
+</body>
+</html>
